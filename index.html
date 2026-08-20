@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>হোগলা জামে  মসজিদ</title>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    
+    <style>
+        /* ===== CSS Variables ===== */
+        :root {
+            --primary: #1a5c3a;
+            --primary-dark: #0f3d25;
+            --primary-light: #2d8a5e;
+            --gold: #d4a84b;
+            --gold-light: #f0d68a;
+            --white: #ffffff;
+            --light-bg: #f5f0e8;
+            --text-dark: #1a1a1a;
+            --text-gray: #555;
+            --shadow: 0 8px 30px rgba(0,0,0,0.12);
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        /* ===== Reset & Base ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'SolaimanLipi', Arial, sans-serif;
+            background: var(--light-bg);
+            color: var(--text-dark);
+            line-height: 1.7;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== Buttons ===== */
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: var(--gold);
+            color: var(--primary-dark);
+        }
+        .btn-primary:hover {
+            background: var(--gold-light);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(212,168,75,0.4);
+        }
+
+        .btn-secondary {
+            background: var(--primary);
+            color: var(--white);
+        }
+        .btn-secondary:hover {
+            background: var(--primary-light);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(26,92,58,0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+        .btn-outline:hover {
+            background: var(--white);
+            color: var(--primary-dark);
+        }
+
+        /* ===== Header / Navbar ===== */
+        header {
+            background: var(--primary-dark);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--white);
+            font-size: 24px;
+            font-weight: 700;
+        }
+        .logo i {
+            color: var(--gold);
+            font-size: 32px;
+        }
+        .logo span {
+            font-size: 14px;
+            font-weight: 400;
+            color: var(--gold-light);
+            display: block;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            color: var(--white);
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-weight: 500;
+            transition: var(--transition);
+            font-size: 15px;
+        }
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: var(--gold);
+            color: var(--primary-dark);
+        }
+
+        /* Mobile Toggle */
+        .menu-toggle {
+            display: none;
+            color: var(--white);
+            font-size: 28px;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        /* ===== Hero Section ===== */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+            color: var(--white);
+            padding: 80px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: "﴿";
+            font-family: 'Segoe UI', Arial, sans-serif;
+            font-size: 200px;
+            position: absolute;
+            right: -30px;
+            top: -60px;
+            opacity: 0.05;
+            color: var(--gold);
+        }
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+        .hero h1 i {
+            color: var(--gold);
+        }
+        .hero p {
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+        .hero .btn-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* ===== Section Common ===== */
+        section {
+            padding: 70px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .section-title h2 {
+            font-size: 36px;
+            color: var(--primary-dark);
+            position: relative;
+            display: inline-block;
+        }
+        .section-title h2::after {
+            content: "";
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--gold);
+            margin: 10px auto 0;
+            border-radius: 4px;
+        }
+        .section-title p {
+            color: var(--text-gray);
+            margin-top: 12px;
+            font-size: 17px;
+        }
+
+        /* ===== About Section ===== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        .about-image {
+            background: var(--gold);
+            border-radius: var(--radius);
+            height: 350px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            color: var(--white);
+            box-shadow: var(--shadow);
+        }
+        .about-image i {
+            opacity: 0.6;
+        }
+        .about-text h3 {
+            font-size: 28px;
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+        }
+        .about-text p {
+            color: var(--text-gray);
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+        .about-stats {
+            display: flex;
+            gap: 30px;
+            margin-top: 20px;
+        }
+        .about-stats .stat {
+            text-align: center;
+        }
+        .about-stats .stat .number {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--gold);
+        }
+        .about-stats .stat .label {
+            font-size: 14px;
+            color: var(--text-gray);
+        }
+
+        /* ===== Services / Features ===== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 30px;
+        }
+        .service-card {
+            background: var(--white);
+            padding: 35px 25px;
+            border-radius: var(--radius);
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+        .service-card i {
+            font-size: 48px;
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+        .service-card h4 {
+            font-size: 20px;
+            color: var(--primary-dark);
+            margin-bottom: 8px;
+        }
+        .service-card p {
+            color: var(--text-gray);
+            font-size: 14px;
+        }
+
+        /* ===== Donation Form ===== */
+        .donation-section {
+            background: var(--primary-dark);
+            color: var(--white);
+        }
+        .donation-section .section-title h2 {
+            color: var(--white);
+        }
+        .donation-section .section-title p {
+            color: rgba(255,255,255,0.7);
+        }
+        .donation-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        .donation-info h3 {
+            font-size: 26px;
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+        .donation-info p {
+            opacity: 0.9;
+            margin-bottom: 15px;
+        }
+        .donation-info .bank-details {
+            background: rgba(255,255,255,0.08);
+            padding: 20px;
+            border-radius: var(--radius);
+            border-left: 4px solid var(--gold);
+        }
+        .donation-info .bank-details p {
+            margin-bottom: 5px;
+            font-size: 15px;
+        }
+
+        .donation-form input,
+        .donation-form select,
+        .donation-form textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: none;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 15px;
+            background: rgba(255,255,255,0.9);
+            transition: var(--transition);
+            font-family: inherit;
+        }
+        .donation-form input:focus,
+        .donation-form textarea:focus,
+        .donation-form select:focus {
+            outline: 2px solid var(--gold);
+            background: var(--white);
+        }
+        .donation-form textarea {
+            height: 100px;
+            resize: vertical;
+        }
+        .donation-form .btn {
+            width: 100%;
+        }
+
+        /* ===== Contact / Contract Section ===== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        .contact-info {
+            background: var(--white);
+            padding: 30px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+        .contact-info h3 {
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+        .contact-info .info-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 18px;
+        }
+        .contact-info .info-item i {
+            width: 45px;
+            height: 45px;
+            background: var(--gold);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+        .contact-info .info-item p {
+            color: var(--text-gray);
+        }
+
+        .contact-form {
+            background: var(--white);
+            padding: 30px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+        .contact-form h3 {
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 15px;
+            transition: var(--transition);
+            font-family: inherit;
+        }
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            border-color: var(--gold);
+            outline: none;
+        }
+        .contact-form textarea {
+            height: 120px;
+            resize: vertical;
+        }
+        .contact-form .btn {
+            width: 100%;
+        }
+
+        /* ===== Footer ===== */
+        footer {
+            background: #0a1a12;
+            color: rgba(255,255,255,0.7);
+            padding: 40px 0 20px;
+            text-align: center;
+        }
+        footer .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        footer .footer-links a {
+            color: rgba(255,255,255,0.7);
+            transition: var(--transition);
+        }
+        footer .footer-links a:hover {
+            color: var(--gold);
+        }
+        footer .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            margin-bottom: 20px;
+        }
+        footer .social-icons a {
+            width: 44px;
+            height: 44px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 18px;
+            transition: var(--transition);
+        }
+        footer .social-icons a:hover {
+            background: var(--gold);
+            color: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+        footer p {
+            font-size: 14px;
+        }
+
+        /* ===== Success Message ===== */
+        .success-msg {
+            background: #27ae60;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            margin-top: 15px;
+            display: none;
+            text-align: center;
+        }
+        .success-msg.show {
+            display: block;
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 992px) {
+            .about-grid,
+            .donation-wrapper,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 34px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                padding-top: 20px;
+                gap: 5px;
+            }
+            .nav-links.open {
+                display: flex;
+            }
+            .nav-links a {
+                padding: 12px 20px;
+                width: 100%;
+                text-align: center;
+            }
+            .hero {
+                padding: 60px 0;
+            }
+            .hero h1 {
+                font-size: 28px;
+            }
+            .about-stats {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            section {
+                padding: 50px 0;
+            }
+            .section-title h2 {
+                font-size: 28px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 18px;
+            }
+            .hero h1 {
+                font-size: 24px;
+            }
+            .btn {
+                padding: 10px 22px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========================================= -->
+    <!-- HEADER / NAVBAR -->
+    <!-- ========================================= -->
+    <header>
+        <div class="container navbar">
+            <div class="logo">
+                <i class="fas fa-mosque"></i>
+                <div>
+                    হোগলা জামে  মসজিদ
+                    <span>স্থাপিত: ১৯৯৮</span>
+                </div>
+            </div>
+
+            <button class="menu-toggle" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="active">হোম</a></li>
+                <li><a href="#about">আমাদের সম্পর্কে</a></li>
+                <li><a href="#services">সেবাসমূহ</a></li>
+                <li><a href="#donation">দান করুন</a></li>
+                <li><a href="#contact">যোগাযোগ</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- ========================================= -->
+    <!-- HERO / HOME -->
+    <!-- ========================================= -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1><i class="fas fa-star"></i> স্বাগতম <i class="fas fa-star"></i></h1>
+            <h1 style="font-size:38px; margin-top:-5px;">হোগলা জামে  মসজিদ</h1>
+            <p>
+                আল্লাহর ঘরের সেবায় আমরা সর্বদা প্রতিশ্রুতিবদ্ধ। 
+                আমাদের মসজিদ কমপ্লেক্সে রয়েছে ৫ ওয়াক্ত নামাজ, জুম্মার জামাত, 
+                কুরআন শিক্ষা কেন্দ্র ও সামাজিক কার্যক্রম।
+            </p>
+            <div class="btn-group">
+                <a href="#donation" class="btn btn-primary"><i class="fas fa-hand-holding-heart"></i> দান করুন</a>
+                <a href="#contact" class="btn btn-outline"><i class="fas fa-phone"></i> যোগাযোগ</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================= -->
+    <!-- ABOUT SECTION -->
+    <!-- ========================================= -->
+    <section id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>আমাদের সম্পর্কে</h2>
+                <p>হোগলা জামে  মসজিদের ইতিহাস, কার্যক্রম ও লক্ষ্য</p>
+            </div>
+
+            <div class="about-grid">
+                <div class="about-image">
+                    <i class="fas fa-mosque"></i>
+                </div>
+                <div class="about-text">
+                    <h3>আল্লাহর ঘর, আমাদের প্রাণ</h3>
+                    <p>
+                        হোগলা জামে  মসজিদ ১৯৯৮ সালে স্থাপিত হয়। প্রতিদিন ৫ ওয়াক্ত নামাজের 
+                        পাশাপাশি জুম্মার বিশেষ খুতবা, তারাবীহ ও ঈদের জামাত অনুষ্ঠিত হয়। 
+                        মসজিদ কমপ্লেক্সে রয়েছে একটি লাইব্রেরি, কুরআন শিক্ষা কেন্দ্র ও 
+                        ইফতার বিতরণের ব্যবস্থা।
+                    </p>
+                    <p>
+                        আমাদের লক্ষ্য হলো একটি সুশৃঙ্খল, স্বাস্থ্যকর ও আধ্যাত্মিক পরিবেশ 
+                        তৈরি করা যেখানে সবাই নির্বিঘ্নে ইবাদত করতে পারে।
+                    </p>
+                    <div class="about-stats">
+                        <div class="stat">
+                            <div class="number">৫০০+</div>
+                            <div class="label">নিয়মিত মুসল্লি</div>
+                        </div>
+                        <div class="stat">
+                            <div class="number">২০+</div>
+                            <div class="label">কর্মসূচি/মাস</div>
+                        </div>
+                        <div class="stat">
+                            <div class="number">১০০+</div>
+                            <div class="label">শিক্ষার্থী</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================= -->
+    <!-- SERVICES / FEATURES -->
+    <!-- ========================================= -->
+    <section id="services" style="background: var(--white);">
+        <div class="container">
+            <div class="section-title">
+                <h2>আমাদের সেবাসমূহ</h2>
+                <p>মসজিদের বিভিন্ন কার্যক্রম ও জনসেবা</p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <i class="fas fa-pray"></i>
+                    <h4>৫ ওয়াক্ত নামাজ</h4>
+                    <p>সঠিক সময়ে জামাতের সাথে নামাজ আদায়ের সুব্যবস্থা</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <h4>কুরআন শিক্ষা</h4>
+                    <p>শিশু ও বয়স্কদের জন্য কুরআন শিক্ষা কেন্দ্র</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-hand-holding-heart"></i>
+                    <h4>দান ও যাকাত</h4>
+                    <p>গরিব-দুঃখীদের মাঝে সাহায্য বিতরণ</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-utensils"></i>
+                    <h4>ইফতার বিতরণ</h4>
+                    <p>রমজান মাসে প্রতিদিন ইফতার বিতরণ</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-book"></i>
+                    <h4>ইসলামিক লাইব্রেরি</h4>
+                    <p>আধুনিক ইসলামিক বই ও রেফারেন্স সংগ্রহ</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-hands-helping"></i>
+                    <h4>সামাজিক কার্যক্রম</h4>
+                    <p>এতিমখানা, বৃদ্ধাশ্রম ও অসহায়দের সহায়তা</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================= -->
+    <!-- DONATION SECTION -->
+    <!-- ========================================= -->
+    <section class="donation-section" id="donation">
+        <div class="container">
+            <div class="section-title">
+                <h2>আপনার দান আমাদের শক্তি</h2>
+                <p>মসজিদের উন্নয়নে আপনার সহায়তা গুরুত্বপূর্ণ</p>
+            </div>
+
+            <div class="donation-wrapper">
+                <div class="donation-info">
+                    <h3><i class="fas fa-hand-holding-heart" style="color:var(--gold);"></i> দানের গুরুত্ব</h3>
+                    <p>
+                        মসজিদের রক্ষণাবেক্ষণ, বিদ্যুৎ-পানি বিল, ইমাম-মুয়াজ্জিনের বেতন এবং 
+                        বিভিন্ন সামাজিক কার্যক্রম পরিচালনার জন্য আপনার দান অপরিহার্য।
+                    </p>
+                    <p>
+                        <strong>আল্লাহ বলেন:</strong> <em>"তোমরা যা কিছু ভালো ব্যয় করো, তা আল্লাহ জানেন।"</em> (সূরা বাকারা: ২৭৩)
+                    </p>
+                    <div class="bank-details">
+                        <h4 style="color:var(--gold); margin-bottom:10px;">বিকাশ / নগদ / রকেট</h4>
+                        <p><strong>বিকাশ (ব্যক্তিগত):</strong> ০১৭XX-XXXXXX</p>
+                        <p><strong>ব্যাংক অ্যাকাউন্ট:</strong> ইসলামী ব্যাংক, শাখা: মিরপুর</p>
+                        <p><strong>অ্যাকাউন্ট নাম:</strong> হোগলা জামে  মসজিদ কমিটি</p>
+                        <p><strong>অ্যাকাউন্ট নম্বর:</strong> ১২৩৪-৫৬৭৮-৯০১</p>
+                    </div>
+                </div>
+
+                <div class="donation-form">
+                    <h3 style="color:var(--white); margin-bottom:20px; font-size:22px;">
+                        <i class="fas fa-pen" style="color:var(--gold);"></i> দান ফরম
+                    </h3>
+                    <form id="donationForm" onsubmit="handleDonation(event)">
+                        <input type="text" placeholder="আপনার নাম *" required />
+                        <input type="email" placeholder="ইমেইল (ঐচ্ছিক)" />
+                        <input type="text" placeholder="মোবাইল নম্বর *" required />
+                        <select required>
+                            <option value="">দানের ধরন নির্বাচন করুন</option>
+                            <option value="zakat">যাকাত</option>
+                            <option value="sadaqah">সাদাকা</option>
+                            <option value="fitr">ফিতরা</option>
+                            <option value="general">সাধারণ দান</option>
+                            <option value="construction">মসজিদ নির্মাণ তহবিল</option>
+                        </select>
+                        <input type="number" placeholder="দানের পরিমাণ (টাকা) *" required min="10" />
+                        <textarea placeholder="বিশেষ কোনো নির্দেশনা (ঐচ্ছিক)"></textarea>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-paper-plane"></i> দান সম্পন্ন করুন
+                        </button>
+                    </form>
+                    <div id="donationSuccess" class="success-msg">
+                        <i class="fas fa-check-circle"></i> ধন্যবাদ! আপনার দান গ্রহণ করা হয়েছে। আল্লাহ আপনার সহায়তা কবুল করুন।
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================= -->
+    <!-- CONTACT / CONTRACT SECTION -->
+    <!-- ========================================= -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>যোগাযোগ করুন</h2>
+                <p>মসজিদ সম্পর্কিত যেকোনো প্রশ্ন, মতামত বা কাজের প্রস্তাব জানান</p>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3><i class="fas fa-map-pin" style="color:var(--gold);"></i> ঠিকানা ও যোগাযোগ</h3>
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <p><strong>হোগলা জামে  মসজিদ</strong><br />মিরপুর-১০, ঢাকা-১২১৬</p>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <p><strong>মোবাইল:</strong> ০১৭XX-XXXXXX</p>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <p><strong>ইমেইল:</strong> info@alfurkanmosque.org</p>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-clock"></i>
+                        <p><strong>অফিস সময়:</strong> শনি-বৃহস্পতি, সকাল ৮টা - রাত ৮টা</p>
+                    </div>
+
+                    <hr style="margin:25px 0; border-color:#e0e0e0;" />
+
+                    <h4 style="color:var(--primary-dark); margin-bottom:10px;">
+                        <i class="fas fa-briefcase" style="color:var(--gold);"></i> কনট্রাক্ট / নিয়োগ
+                    </h4>
+                    <p style="color:var(--text-gray); font-size:15px;">
+                        মসজিদে ইমাম, মুয়াজ্জিন, খাদেম বা অন্যান্য পদে নিয়োগের জন্য 
+                        নিচের ফরমটি পূরণ করুন। আমরা আপনার সাথে যোগাযোগ করব।
+                    </p>
+                </div>
+
+                <div class="contact-form">
+                    <h3><i class="fas fa-paper-plane" style="color:var(--gold);"></i> বার্তা পাঠান</h3>
+                    <form id="contactForm" onsubmit="handleContact(event)">
+                        <input type="text" placeholder="আপনার নাম *" required />
+                        <input type="email" placeholder="ইমেইল *" required />
+                        <input type="text" placeholder="মোবাইল নম্বর *" required />
+                        <select required>
+                            <option value="">বিষয় নির্বাচন করুন</option>
+                            <option value="general">সাধারণ জিজ্ঞাসা</option>
+                            <option value="contract">কনট্রাক্ট / চাকরি</option>
+                            <option value="donation">দান সম্পর্কিত</option>
+                            <option value="volunteer">স্বেচ্ছাসেবক হতে চাই</option>
+                            <option value="other">অন্যান্য</option>
+                        </select>
+                        <textarea placeholder="আপনার বার্তা লিখুন *" required></textarea>
+                        <button type="submit" class="btn btn-secondary">
+                            <i class="fas fa-paper-plane"></i> পাঠিয়ে দিন
+                        </button>
+                    </form>
+                    <div id="contactSuccess" class="success-msg">
+                        <i class="fas fa-check-circle"></i> আপনার বার্তা পাঠানো হয়েছে। আমরা শীঘ্রই যোগাযোগ করব।
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================= -->
+    <!-- FOOTER -->
+    <!-- ========================================= -->
+    <footer>
+        <div class="container">
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+            </div>
+            <div class="footer-links">
+                <a href="#home">হোম</a>
+                <a href="#about">আমাদের সম্পর্কে</a>
+                <a href="#services">সেবাসমূহ</a>
+                <a href="#donation">দান করুন</a>
+                <a href="#contact">যোগাযোগ</a>
+            </div>
+            <p>
+                &copy; ২০২৬ হোগলা জামে  মসজিদ | 
+                <i class="fas fa-heart" style="color:var(--gold);"></i> 
+                আল্লাহর পথে আমাদের সঙ্গী হোন
+            </p>
+        </div>
+    </footer>
+
+    <!-- ========================================= -->
+    <!-- JAVASCRIPT -->
+    <!-- ========================================= -->
+    <script>
+        // ===== Mobile Menu Toggle =====
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('open');
+        }
+
+        // ===== Close menu on link click (mobile) =====
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('open');
+            });
+        });
+
+        // ===== Active link highlight on scroll =====
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-links a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 120;
+                if (window.scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // ===== Handle Donation Form =====
+        function handleDonation(e) {
+            e.preventDefault();
+            const form = document.getElementById('donationForm');
+            const success = document.getElementById('donationSuccess');
+            
+            // Show success message
+            success.classList.add('show');
+            form.reset();
+            
+            // Hide after 5 seconds
+            setTimeout(() => {
+                success.classList.remove('show');
+            }, 5000);
+        }
+
+        // ===== Handle Contact Form =====
+        function handleContact(e) {
+            e.preventDefault();
+            const form = document.getElementById('contactForm');
+            const success = document.getElementById('contactSuccess');
+            
+            // Show success message
+            success.classList.add('show');
+            form.reset();
+            
+            // Hide after 5 seconds
+            setTimeout(() => {
+                success.classList.remove('show');
+            }, 5000);
+        }
+    </script>
+
+</body>
+</html>
